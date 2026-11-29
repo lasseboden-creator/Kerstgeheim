@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Een kerstgeheim 🎄</title>
+
+<style>
+body {
+    background: #101b17;
+    color: #f4ead5;
+    font-family: Georgia, serif;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 35px 25px;
+    border: 1px solid #c9a96e;
+    border-radius: 15px;
+    background: #182923;
+    box-shadow: 0 0 30px #0005;
+}
+
+h1 {
+    color: #d7b875;
+}
+
+input {
+    padding: 14px;
+    font-size: 20px;
+    text-align: center;
+    width: 150px;
+    margin: 15px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 12px 25px;
+    background: #c9a96e;
+    color: #14221b;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e4cb93;
+}
+
+#result {
+    margin-top: 25px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.hidden {
+    display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎄 Een kerstgeheim 🎄</h1>
+
+<p>
+Er ligt ergens een cadeau voor jou verborgen.<br>
+Maar je zult eerst moeten bewijzen dat je het verdient...
+</p>
+
+<p>
+De sleutel tot het geheim is een code.<br>
+Los het raadsel op en ontdek waar je moet zoeken.
+</p>
+
+<h3>🔐 Voer de code in</h3>
+
+<input type="text" id="code" placeholder="____" maxlength="4">
+
+<br>
+
+<button onclick="checkCode()">Ontgrendel het geheim</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const juisteCode = "2712";
+
+function checkCode() {
+
+    const ingevoerdeCode = document.getElementById("code").value;
+    const resultaat = document.getElementById("result");
+
+    if (ingevoerdeCode === juisteCode) {
+
+        resultaat.innerHTML = `
+        🎉 <strong>Je hebt het geheim ontgrendeld!</strong><br><br>
+
+        Je volgende aanwijzing is:<br><br>
+
+        <em>“Kijk eens onder je bureau",<br>
+       </em>
+        `;
+
+    } else {
+
+        resultaat.innerHTML =
+        "❌ Helaas... dat is niet de juiste code. Probeer opnieuw.";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
