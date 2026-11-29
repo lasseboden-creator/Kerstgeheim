@@ -7,13 +7,45 @@
 
 <style>
 body {
-    background: #101b17;
+    background:
+        radial-gradient(ellipse at top, #244735 0%, #101b17 70%);
     color: #f4ead5;
     font-family: Georgia, serif;
     text-align: center;
     padding: 30px 15px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 0;
+    animation: fall linear infinite;
 }
 
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+    
 .container {
     max-width: 500px;
     margin: 60px auto;
@@ -66,7 +98,7 @@ button:hover {
 </head>
 
 <body>
-
+<div id="snow"></div>
 <div class="container">
 
 <h1>🎄 Een kerstgeheim 🎄</h1>
@@ -95,6 +127,22 @@ Los het raadsel op en ontdek waar je moet zoeken.
 
 <script>
 
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 50; i++) {
+    const flake = document.createElement("div");
+
+    flake.className = "snowflake";
+    flake.innerHTML = "❄";
+
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.fontSize = (Math.random() * 15 + 8) + "px";
+    flake.style.animationDuration = (Math.random() * 10 + 5) + "s";
+    flake.style.animationDelay = (Math.random() * 10) + "s";
+
+    snow.appendChild(flake);
+}
+    
 const juisteCode = "verrassing";
 
 function checkCode() {
